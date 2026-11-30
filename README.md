@@ -27,7 +27,10 @@ Kestrel Ford is a fictional town; nothing is made or charged.
   falls back to typical tolerances and says so.
 - **Quotes** come from each shop's quote engine (`fab-shop/js/quote-engine.js`). The shop's
   page, its assistant, and other sites' assistants (through the shop's action bridge) all
-  call the same function.
+  call the same function. The bench's **Get quotes** button calls each shop's shared
+  `quote_part` directly through its bridge (`ActionBridgeClient` from the runtime), with
+  only the part's sizes and counts: no AI and no key, so it works even when the visitor's
+  LLM provider is rate-limited. The assistant reuses those quotes while they are current.
 - **Agent networks** run in the visitor's browser on the visitor's own LLM key, with the
   browser runtime from the [agentify-website skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website),
   vendored unchanged in `vendor/agentify-website/`. The bench calls each shop's network

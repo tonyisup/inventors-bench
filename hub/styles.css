@@ -78,6 +78,12 @@ h3 { font-size: 1rem; margin: 0; }
 .parts-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 button.quiet { font: inherit; font-size: .9rem; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
 button.quiet:hover { border-color: var(--muted); }
+.parts-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+button.primary { font: inherit; font-size: .9rem; font-weight: 700; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--navy, #1b2a41); background: var(--navy, #1b2a41); color: #fff; cursor: pointer; }
+button.primary:disabled { opacity: .6; cursor: progress; }
+.part-quote { margin: 0 0 6px; font-size: .9rem; }
+.part-quote.bad { color: var(--fail); }
+.part-quote .stale { color: var(--fail); font-size: .84rem; }
 .part-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .part { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .part-head h3 { font-size: 1.1rem; margin-top: 6px; }

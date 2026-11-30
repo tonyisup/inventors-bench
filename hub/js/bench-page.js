@@ -2,7 +2,7 @@
 // its enclosure. App.page is the one page object; the page's buttons and the assistant's
 // actions call the same methods on it.
 import { BENCH_CONFIG } from "./bench-config.js";
-import { BenchModel } from "./bench-model.js";
+import { BenchModel, quoteSpecFor } from "./bench-model.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const STATUS_TEXT = { pass: "Fits", warn: "Check", fail: "Won't fit" };
@@ -37,6 +37,40 @@ export class BenchPage {
       this.render();
     }
     return result;
+  }
+
+  /**
+   * Ask each part's shop for a price, through the quote action its bridge shares. The
+   * shop's own code prices the part on the shop's origin: no assistant and no AI key are
+   * involved. Only the part's sizes and counts are sent. Runs when the visitor presses
+   * Get quotes, never for the assistant.
+   *
+   * :return: {asked, priced, failed}.
+   */
+  async getQuotes() {
+    const { ActionBridgeClient } = await import("../runtime/action-transport.js");
+    const parts = this.model.project.parts.filter((part) => this.model.shop(part.shop));
+    const results = await Promise.all(parts.map(async (part) => {
+      const shop = this.model.shop(part.shop);
+      const spec = quoteSpecFor(part);
+      const client = new ActionBridgeClient(`${shop.origin}/bridge/action-bridge.html`, shop.name);
+      let result;
+      try {
+        await client.connect(false);
+        result = await client.request("execute", { name: "quote_part", args: spec, requestId: crypto.randomUUID() });
+      } catch (error) {
+        result = { ok: false, reason: `Couldn't reach ${shop.name}: ${error.message}` };
+      } finally {
+        client.dispose();
+      }
+      this.model.recordQuote(part.id, spec, result);
+      return result;
+    }));
+    if (this.doc) {
+      this.render();
+    }
+    const priced = results.filter((result) => result?.ok).length;
+    return { asked: parts.length, priced, failed: parts.length - priced };
   }
 
   /** Load each shop's published tolerances; parts keep typical ones until then. */
@@ -107,6 +141,7 @@ export class BenchPage {
       const tol = this.model.tolerancesFor(this.model.project.parts.find((p) => p.id === part.id));
       foot.append(el(doc, "span", { className: "tol-source", textContent: tol.source.startsWith("typical") ? " · typical tolerances" : " · shop's published tolerances" }));
       card.append(foot);
+      card.append(quoteLine(doc, part));
       if (!part.fitChecked) {
         card.append(el(doc, "p", { className: "part-note", textContent: "Quoted only: bracket fit checks are coming." }));
       } else if (failing.length) {
@@ -187,6 +222,27 @@ export class BenchPage {
   }
 }
 
+function quoteLine(doc, part) {
+  const quote = part.quote;
+  const line = el(doc, "p", { className: "part-quote" });
+  if (!quote) {
+    line.textContent = "No quote yet.";
+    line.classList.add("muted");
+  } else if (!quote.ok) {
+    line.textContent = `No quote: ${quote.reason}`;
+    line.classList.add("bad");
+  } else {
+    line.append(
+      el(doc, "strong", { textContent: quote.total }),
+      ` for ${quote.quantity} (${quote.perPart} each), ready ${quote.readyBy}`,
+    );
+  }
+  if (quote && !quote.current) {
+    line.append(el(doc, "span", { className: "stale", textContent: " · the part changed since: get quotes again" }));
+  }
+  return line;
+}
+
 function partFacts(part) {
   if (part.kind === "pcb") {
     return [
@@ -262,5 +318,19 @@ if (typeof document !== "undefined") {
   App.page = new BenchPage(new BenchModel(BENCH_CONFIG.shops, globalThis.localStorage), document);
   App.page.render();
   document.querySelector("#reset-demo").addEventListener("click", () => App.page.resetDemo());
+  const quoteButton = document.querySelector("#get-quotes");
+  const quoteStatus = document.querySelector("#quote-status");
+  quoteButton.addEventListener("click", async () => {
+    quoteButton.disabled = true;
+    quoteStatus.textContent = "Asking the shops…";
+    try {
+      const { asked, priced } = await App.page.getQuotes();
+      quoteStatus.textContent = priced === asked ? `${priced} shops quoted.` : `${priced} of ${asked} shops quoted. See each part.`;
+    } catch (error) {
+      quoteStatus.textContent = `Couldn't ask the shops: ${error.message}`;
+    } finally {
+      quoteButton.disabled = false;
+    }
+  });
   App.page.loadShopProfiles();
 }

@@ -59,8 +59,12 @@
     <section id="parts" aria-labelledby="parts-heading">
       <div class="parts-head">
         <h2 id="parts-heading">Parts</h2>
-        <button id="reset-demo" type="button" class="quiet">Reset the demo project</button>
+        <div class="parts-buttons">
+          <button id="get-quotes" type="button" class="primary">Get quotes</button>
+          <button id="reset-demo" type="button" class="quiet">Reset the demo project</button>
+        </div>
       </div>
+      <p class="muted small">Get quotes asks each part's shop to price it with its own quote engine. Only sizes and counts are sent; no AI is used. <span id="quote-status" role="status"></span></p>
       <div id="part-list" class="part-list"></div>
     </section>
 

@@ -104,3 +104,53 @@ test("bench: without shop profiles, typical tolerances are used and named", asyn
   const model = new BenchModel(BENCH_CONFIG.shops, null);
   assert.match(model.checkFit().tolerances[0].source, /^typical/);
 });
+
+/** Each shop's own quote_part action, as its bridge shares it. */
+async function shopQuoteAction(id) {
+  const shop = (file) => new URL(`../dist/local/${id}/${file}`, import.meta.url);
+  const { PROFILE } = await import(shop("js/shop-profile.js"));
+  const { ShopModel } = await import(shop("js/shop-model.js"));
+  const { quotePartAction } = await import(shop("js/shop-actions.js"));
+  const model = new ShopModel(PROFILE, null);
+  return quotePartAction(PROFILE, (args) => model.quote(args));
+}
+
+test("bench: Get quotes sends each shop a request its quote action accepts", async () => {
+  const { model, validateData } = await setUp();
+  const { quoteSpecFor } = await import(dist("js/bench-model.js"));
+  const totals = {};
+  for (const part of model.project.parts) {
+    const spec = quoteSpecFor(part);
+    const quotePart = await shopQuoteAction(part.shop);
+    validateData(quotePart.inputSchema, spec);
+    const result = quotePart.execute(spec);
+    assert.equal(result.ok, true, `${part.id}: ${result.reason}`);
+    totals[part.id] = result.totalCents;
+    assert.deepEqual(Object.keys(spec).filter((key) => /name|email|phone/i.test(key)), []);
+  }
+  // Worked by hand from the shop profiles (see quote-engine.test.mjs).
+  assert.equal(totals.board, 3100);
+  assert.equal(totals.bracket, 4440);
+  assert.deepEqual(quoteSpecFor(model.project.parts.find((part) => part.id === "case")),
+    { kind: "fdm", quantity: 10, material: "petg", sizeXMm: 94, sizeYMm: 64, sizeZMm: 24, volumeCm3: 38 });
+});
+
+test("bench: a quote shows in the project and goes stale when its part changes", async () => {
+  const { model, action } = await setUp();
+  const { quoteSpecFor } = await import(dist("js/bench-model.js"));
+  const board = model.project.parts.find((part) => part.id === "board");
+  const quotePart = await shopQuoteAction(board.shop);
+  model.recordQuote("board", quoteSpecFor(board), quotePart.execute(quoteSpecFor(board)));
+  let quote = (await action("get_project").execute({})).parts.find((part) => part.id === "board").quote;
+  assert.equal(quote.ok, true);
+  assert.equal(quote.total, "$31.00");
+  assert.equal(quote.current, true);
+  assert.equal((await action("edit_part").execute({ partId: "board", quantity: 50 })).ok, true);
+  quote = (await action("get_project").execute({})).parts.find((part) => part.id === "board").quote;
+  assert.equal(quote.current, false);
+  model.recordQuote("case", {}, { ok: false, reason: "Couldn't reach Kestrel Print Loft: timed out" });
+  quote = (await action("get_project").execute({})).parts.find((part) => part.id === "case").quote;
+  assert.deepEqual([quote.ok, quote.reason], [false, "Couldn't reach Kestrel Print Loft: timed out"]);
+  model.resetDemo();
+  assert.equal(model.quoteFor(board), null);
+});

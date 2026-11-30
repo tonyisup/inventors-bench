@@ -16,6 +16,37 @@ const EDITABLE = {
 
 export const KIND_LABELS = { pcb: "Printed circuit board", enclosure: "3D printed enclosure", bracket: "Sheet metal bracket" };
 
+/**
+ * What a shop's quote_part action needs to price a part: only sizes and counts, never
+ * anything about the visitor.
+ *
+ * :param part: A project part.
+ * :return: The quote_part arguments for the part's shop.
+ */
+export function quoteSpecFor(part) {
+  if (part.kind === "pcb") {
+    return { kind: "pcb", quantity: part.quantity, widthMm: part.widthMm, heightMm: part.heightMm, layers: part.layers, thicknessMm: part.thicknessMm };
+  }
+  if (part.kind === "enclosure") {
+    // An open-top case: the outside is the inside plus a wall on each side and the floor.
+    const wall = part.wallMm;
+    return {
+      kind: "fdm",
+      quantity: part.quantity,
+      material: part.material,
+      sizeXMm: round(part.interiorMm.x + 2 * wall),
+      sizeYMm: round(part.interiorMm.y + 2 * wall),
+      sizeZMm: round(part.interiorMm.z + (part.floorMm ?? wall)),
+      volumeCm3: part.volumeCm3,
+    };
+  }
+  return { kind: "sheet", quantity: part.quantity, stock: part.stock, flatWidthMm: part.flatWidthMm, flatHeightMm: part.flatHeightMm, pierces: part.pierces, bends: part.bends };
+}
+
+function round(value) {
+  return Math.round(value * 100) / 100;
+}
+
 export class BenchModel {
   /**
    * :param shops: The shops this bench knows: [{id, name, origin, network}].
@@ -48,6 +79,44 @@ export class BenchModel {
   save() {
     this.version += 1;
     this.storage?.setItem(this.storageKey, JSON.stringify(this.project));
+  }
+
+  /**
+   * Keep a shop's answer to a quote request for one part.
+   *
+   * :param partId: The part.
+   * :param spec: What was sent, from quoteSpecFor.
+   * :param result: The shop's quote_part result, or {ok: false, reason}.
+   */
+  recordQuote(partId, spec, result) {
+    this.project.quotes = { ...(this.project.quotes || {}), [partId]: { spec, result, at: new Date().toISOString() } };
+    this.save();
+  }
+
+  /**
+   * The last quote for a part, and whether the part has changed since.
+   *
+   * :return: {ok, total, perPart, readyBy, quantity, current, reason} or null.
+   */
+  quoteFor(part) {
+    const saved = this.project.quotes?.[part.id];
+    if (!saved) {
+      return null;
+    }
+    const current = JSON.stringify(saved.spec) === JSON.stringify(quoteSpecFor(part));
+    const { result } = saved;
+    if (!result?.ok) {
+      return { ok: false, reason: result?.reason || "The shop gave no quote.", current };
+    }
+    return {
+      ok: true,
+      quantity: result.quantity,
+      total: result.total,
+      perPart: result.perPart,
+      readyBy: result.leadTime?.readyByLabel,
+      summary: result.summary,
+      current,
+    };
   }
 
   /** Put the demo project back. */
@@ -89,6 +158,7 @@ export class BenchModel {
         const shop = this.shop(part.shop);
         return {
           ...structuredClone(part),
+          quote: this.quoteFor(part),
           kindLabel: KIND_LABELS[part.kind],
           shopName: shop?.name,
           shopPage: shop ? `${shop.origin}/` : undefined,
@@ -97,6 +167,7 @@ export class BenchModel {
         };
       }),
       mounts: structuredClone(this.project.mounts),
+      quotesNote: "A part's quote, if any, came from its shop's own quote engine when the visitor pressed Get quotes on this page. current false means the part changed since.",
       shops: this.shops.map((shop) => ({ name: shop.name, page: `${shop.origin}/`, tool: shop.network, tolerancesLoaded: this.profiles.has(shop.id) })),
       unitsAndAxes: "Millimetres. Enclosure interior: origin at the inside front-left corner on the floor, x right, y back, z up. Board: origin at its front-left corner. Standoffs are numbered from 1.",
     };
