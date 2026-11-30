@@ -76,6 +76,7 @@ export function hubNetwork(shops, rules) {
         "How to work:",
         "- Fit comes only from the fit check. For each failed or warned check, say in plain words what will go wrong when the parts meet, with its numbers, and its suggested fix. Never judge fit yourself.",
         "- After any change to the design, run the fit check again and say what changed.",
+        `- Call each shop by its name (${shops.map((shop) => shop.name).join(", ")}), never by its tool name. Shops give a price, a per-part price and a ready-by date only; offer nothing else from them.`,
         `- For a price or ready-by date, ask the part's shop: its partner tool is the part's askShopTool (${shops.map((shop) => `${shop.network} for ${shop.kinds.join(" and ")}`).join("; ")}). Send the part's numbers from the project, such as "Quote 10 PCBs: 80 x 50 mm, 2 layers, 1.6 mm thick." Give its total, per-part price and ready-by date, and say they are the shop's estimate.`,
         "{partner_rules}",
         "{cruse_rules}",

@@ -62,3 +62,8 @@ spending limit, then delete the saved setup and close the tab when you are done.
 
 Generated files (`*.hocon`, `*.network.json`, manifests, `bridge/`, `_headers`) are written by
 the scripts; change the sources and rebuild instead of editing them.
+
+## Licence
+
+Apache License 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). The vendored
+`vendor/agentify-website/` keeps its upstream Apache 2.0 licence.
