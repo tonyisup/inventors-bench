@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventor's Bench: check that your parts fit before you order them</title>
+  <meta name="description" content="Check a circuit board, a printed enclosure and other parts from different shops against each other, with each shop's own tolerances, before you order.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/bench-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="36" height="36">
+        <span class="brand-name">Inventor's Bench</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#fit">Fit check</a>
+        <a href="#parts">Parts</a>
+        <a href="#assistant">Ask the bench</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Check that your parts fit <em>before</em> you order them.</h1>
+      <p>Your board comes from one shop, the case from another, the bracket from a third. Inventor's Bench checks them against each other with each shop's own published tolerances, and tells you what to change.</p>
+    </section>
+
+    <section id="fit" class="panel fit-panel" aria-labelledby="project-name">
+      <div class="fit-top">
+        <div>
+          <p class="eyebrow">Project</p>
+          <h2 id="project-name"></h2>
+          <p id="project-description" class="muted"></p>
+        </div>
+        <div class="verdict-box">
+          <p id="verdict" class="verdict" role="status"></p>
+          <p id="verdict-counts" class="muted small"></p>
+        </div>
+      </div>
+      <div class="fit-grid">
+        <figure class="view-box">
+          <div id="view"></div>
+          <figcaption class="muted small">Top view. Blue holes are the board's; numbered circles are the case's standoffs. Red means it won't fit.</figcaption>
+        </figure>
+        <div>
+          <h3 class="section-label">Fit checks</h3>
+          <ul id="check-list" class="check-list"></ul>
+          <p id="tolerance-sources" class="muted small"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="parts" aria-labelledby="parts-heading">
+      <div class="parts-head">
+        <h2 id="parts-heading">Parts</h2>
+        <button id="reset-demo" type="button" class="quiet">Reset the demo project</button>
+      </div>
+      <div id="part-list" class="part-list"></div>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the bench</h2>
+      <p>Ask why something won't fit and how to fix it, have the design changed, or get quotes: the bench asks each part's shop for you, after you agree.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before the bench contacts a shop's assistant, you see what it will send and decide.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>How it checks</h2>
+        <p>Every pass, warning and fix comes from the bench's fit engine, not from the AI. Shops publish their tolerances in their <code>agent-manifest.json</code>; the bench reads them.</p>
+      </div>
+      <div>
+        <h2>The shops</h2>
+        <p>The Kestrel Ford shops are demo sites in a fictional town. Their quotes follow their published rates; nothing is made or charged.</p>
+      </div>
+      <div>
+        <h2>For other agents</h2>
+        <p>This is an open agentic website: see <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

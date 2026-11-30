@@ -1,0 +1,1 @@
+Copied from github.com/cognizant-ai-labs/agentic-web skills/agentify-website at commit 90d561d (2026-11-29). Do not edit; re-copy to update.

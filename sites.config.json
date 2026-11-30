@@ -1,0 +1,11 @@
+{
+  "$comment": "Origin of each site per environment. The generators put these in partner URLs, allowed_peers and callerOrigins. Local origins use three different host names so the runtime's key cookie does not reach a partner (see vendor/agentify-website/references/linking.md, 'Two linked sites'). Board House and Sheetworks share the host name localhost locally.",
+  "environments": {
+    "local": {
+      "bench": "http://127.0.0.1:8080",
+      "kestrel_board_house": "http://localhost:8081",
+      "kestrel_sheetworks": "http://localhost:8082",
+      "kestrel_print_loft": "http://[::1]:8083"
+    }
+  }
+}

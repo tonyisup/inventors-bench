@@ -1,0 +1,131 @@
+{
+  "id": "kestrel_sheetworks",
+  "name": "Kestrel Sheetworks",
+  "shortName": "Sheetworks",
+  "tagline": "Laser-cut and bent sheet metal, from one bracket to two hundred.",
+  "about": "A fibre laser and a press brake on the river side of Kestrel Ford. We cut and bend aluminium, stainless and mild steel, and quote instantly from your flat blank.",
+  "town": "Kestrel Ford",
+  "demo": true,
+  "currency": "USD",
+  "contact": {
+    "email": "shop@sheetworks.example",
+    "hours": "Mon–Fri, 7:00–16:00",
+    "address": "Unit 6, River Yard, Kestrel Ford"
+  },
+  "theme": {
+    "primary": "#2b3a4a",
+    "accent": "#a8430c",
+    "surface": "#f3f5f7",
+    "ink": "#151d26"
+  },
+  "cannot": [
+    "welding",
+    "powder coating, anodising or plating",
+    "tapped holes or PEM inserts",
+    "tube or profile cutting",
+    "CNC milling or turning"
+  ],
+  "processes": [
+    {
+      "kind": "sheet",
+      "id": "laser_bend",
+      "name": "Laser cutting and bending",
+      "bedMm": {
+        "x": 1200,
+        "y": 600
+      },
+      "materials": [
+        {
+          "id": "al5052",
+          "name": "Aluminium 5052-H32",
+          "bendable": true,
+          "thicknesses": [
+            {
+              "mm": 1,
+              "perM2Cents": 2400,
+              "perMCutCents": 80
+            },
+            {
+              "mm": 1.5,
+              "perM2Cents": 3300,
+              "perMCutCents": 95
+            },
+            {
+              "mm": 2,
+              "perM2Cents": 4300,
+              "perMCutCents": 115
+            }
+          ]
+        },
+        {
+          "id": "ss304",
+          "name": "Stainless steel 304",
+          "bendable": true,
+          "thicknesses": [
+            {
+              "mm": 1,
+              "perM2Cents": 5200,
+              "perMCutCents": 140
+            },
+            {
+              "mm": 1.5,
+              "perM2Cents": 7400,
+              "perMCutCents": 175
+            }
+          ]
+        },
+        {
+          "id": "crs",
+          "name": "Mild steel (cold rolled)",
+          "bendable": true,
+          "thicknesses": [
+            {
+              "mm": 1.5,
+              "perM2Cents": 1900,
+              "perMCutCents": 70
+            },
+            {
+              "mm": 3,
+              "perM2Cents": 3600,
+              "perMCutCents": 130
+            }
+          ]
+        }
+      ],
+      "setupCents": 2000,
+      "perPierceCents": 6,
+      "perBendCents": 75,
+      "maxBends": 8,
+      "minHoleToThickness": 1.0,
+      "minFlangeToThickness": 4,
+      "quantity": {
+        "min": 1,
+        "max": 200
+      },
+      "quantityBreaks": [
+        {
+          "minQuantity": 25,
+          "discountPercent": 10
+        },
+        {
+          "minQuantity": 100,
+          "discountPercent": 18
+        }
+      ],
+      "leadTimeBusinessDays": 5,
+      "tolerances": {
+        "cutMm": 0.1,
+        "holePositionMm": 0.1,
+        "bendLinearMm": 0.25,
+        "bendAngleDeg": 1
+      }
+    }
+  ],
+  "sampleQueries": [
+    "Which metals and thicknesses can you cut and bend?",
+    "Price 10 brackets in 1.5 mm aluminium: 120 x 80 mm blank, 4 holes, 2 bends.",
+    "What is the smallest hole you can cut in 3 mm mild steel?",
+    "How accurate are dimensions across a bend?",
+    "Can you powder coat the brackets in black?"
+  ]
+}

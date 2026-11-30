@@ -1,0 +1,105 @@
+{
+  "id": "kestrel_board_house",
+  "name": "Kestrel Board House",
+  "shortName": "Board House",
+  "tagline": "Small-batch printed circuit boards, made in Kestrel Ford.",
+  "about": "We make rigid FR-4 boards in batches of 5 to 500, for inventors, students and small product teams. Upload-free instant quotes from your board's size, layer count and finish.",
+  "town": "Kestrel Ford",
+  "demo": true,
+  "currency": "USD",
+  "contact": {
+    "email": "orders@board-house.example",
+    "hours": "Mon–Fri, 8:00–17:00",
+    "address": "14 Foundry Row, Kestrel Ford"
+  },
+  "theme": {
+    "primary": "#1f4d3a",
+    "accent": "#9a5b0b",
+    "surface": "#f4f7f2",
+    "ink": "#16241d"
+  },
+  "cannot": [
+    "flex or rigid-flex boards",
+    "component assembly or soldering",
+    "stencils",
+    "boards with more than 4 layers",
+    "rush or same-day service"
+  ],
+  "processes": [
+    {
+      "kind": "pcb",
+      "id": "pcb_fr4",
+      "name": "Rigid FR-4 boards",
+      "maxSizeMm": {
+        "x": 300,
+        "y": 200
+      },
+      "minSizeMm": {
+        "x": 10,
+        "y": 10
+      },
+      "layers": [
+        {
+          "count": 2,
+          "setupCents": 1500,
+          "perCm2Cents": 4
+        },
+        {
+          "count": 4,
+          "setupCents": 4500,
+          "perCm2Cents": 11
+        }
+      ],
+      "thicknessesMm": [
+        0.8,
+        1.0,
+        1.6,
+        2.0
+      ],
+      "defaultThicknessMm": 1.6,
+      "finishes": [
+        {
+          "id": "hasl",
+          "name": "Lead-free HASL",
+          "perCm2Cents": 0
+        },
+        {
+          "id": "enig",
+          "name": "ENIG (gold)",
+          "perCm2Cents": 3,
+          "setupCents": 1200
+        }
+      ],
+      "minTraceMm": 0.127,
+      "minDrillMm": 0.3,
+      "quantity": {
+        "min": 5,
+        "max": 500
+      },
+      "quantityBreaks": [
+        {
+          "minQuantity": 50,
+          "discountPercent": 8
+        },
+        {
+          "minQuantity": 200,
+          "discountPercent": 15
+        }
+      ],
+      "leadTimeBusinessDays": 6,
+      "tolerances": {
+        "outlineMm": 0.2,
+        "holePositionMm": 0.08,
+        "drillDiameterMm": 0.08,
+        "thicknessPercent": 10
+      }
+    }
+  ],
+  "sampleQueries": [
+    "What board sizes, layer counts and finishes do you offer, and what tolerances do you hold?",
+    "How much are 10 two-layer boards, 80 x 50 mm, and when would they be ready?",
+    "Compare 2-layer and 4-layer prices for 25 boards of 100 x 60 mm with ENIG.",
+    "My smallest hole is 0.25 mm. Can you drill that?",
+    "Can you solder the components onto my boards?"
+  ]
+}

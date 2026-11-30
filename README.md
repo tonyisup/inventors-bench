@@ -1,0 +1,64 @@
+# Inventor's Bench
+
+Check that parts from different fabrication shops fit together **before** you order them.
+
+An entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
+Four open agentic websites on four origins:
+
+| Site | What it is | Local URL |
+| --- | --- | --- |
+| **Inventor's Bench** (`hub/`) | Holds a project (a board, an enclosure, a bracket), checks the parts against each other with each shop's published tolerances, and asks each shop's assistant for quotes. | http://127.0.0.1:8080/ |
+| **Kestrel Board House** | PCB shop (demo) | http://localhost:8081/ |
+| **Kestrel Sheetworks** | Laser cutting and bending (demo) | http://localhost:8082/ |
+| **Kestrel Print Loft** | FDM 3D printing (demo) | http://[::1]:8083/ |
+
+The three shops are stamped from one reusable **fab-shop template** (`fab-shop/`) and a JSON
+profile each (`shops/*.json`): machines, materials, published rates, limits and tolerances.
+Kestrel Ford is a fictional town; nothing is made or charged.
+
+## How it fits together
+
+- **The fit engine** (`hub/js/fit-engine.js`) decides every pass, warning and fix: board holes
+  against standoffs (best-fit position, screw float, both shops' position tolerances),
+  screw against hole sizes, board against walls, height under the lid, and each connector
+  against its cut-out, including whether a plug can reach it. The assistant only explains.
+- **Shops publish tolerances** in their `agent-manifest.json` under `fab_profile`
+  (`inventors-bench/fab-profile/v1`). The bench reads them across origins; without them it
+  falls back to typical tolerances and says so.
+- **Quotes** come from each shop's quote engine (`fab-shop/js/quote-engine.js`). The shop's
+  page, its assistant, and other sites' assistants (through the shop's action bridge) all
+  call the same function.
+- **Agent networks** run in the visitor's browser on the visitor's own LLM key, with the
+  browser runtime from the [agentify-website skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website),
+  vendored unchanged in `vendor/agentify-website/`. The bench calls each shop's network
+  only after the visitor agrees on a consent card.
+
+## Run it
+
+Needs Node.js 22 or newer.
+
+```shell
+npm test          # build all four sites into dist/local/, then run the tests
+npm run serve     # serve all four; open http://127.0.0.1:8080/
+```
+
+To chat, open **⚙ AI model settings** in a site's assistant and add a key for your provider.
+Your messages and the page data the assistant reads go to that provider. Locally, the
+runtime keeps the key in a cookie other local pages can read, so use a key with a low
+spending limit, then delete the saved setup and close the tab when you are done.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `hub/` | The bench's source: page, fit engine, demo project, actions |
+| `fab-shop/` | The shop template: page, quote engine, actions, bridge |
+| `shops/*.json` | One profile per shop |
+| `sites.config.json` | Each site's origin per environment (`local` now; add `prod` before hosting) |
+| `scripts/` | `build_all.mjs`, `make_shop.mjs`, `make_hub.mjs`, `serve_local.mjs` |
+| `tests/` | Quote engine, fit engine, shop sites and hub tests |
+| `vendor/agentify-website/` | Upstream skill: runtime, build and check scripts (Apache 2.0) |
+| `dist/<env>/` | Built sites (not committed); each folder is one static site to host |
+
+Generated files (`*.hocon`, `*.network.json`, manifests, `bridge/`, `_headers`) are written by
+the scripts; change the sources and rebuild instead of editing them.

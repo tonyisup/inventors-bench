@@ -1,0 +1,110 @@
+{
+  "id": "kestrel_print_loft",
+  "name": "Kestrel Print Loft",
+  "shortName": "Print Loft",
+  "tagline": "FDM 3D printing for enclosures, brackets and prototypes.",
+  "about": "A print farm above the old mill in Kestrel Ford. We print one-offs and small runs in PLA, PETG and ASA, and quote instantly from your part's size and volume.",
+  "town": "Kestrel Ford",
+  "demo": true,
+  "currency": "USD",
+  "contact": {
+    "email": "hello@print-loft.example",
+    "hours": "Mon–Sat, 9:00–18:00",
+    "address": "Mill Loft 3, 2 Weir Street, Kestrel Ford"
+  },
+  "theme": {
+    "primary": "#3b2a6b",
+    "accent": "#b4235a",
+    "surface": "#f6f4fb",
+    "ink": "#1d1733"
+  },
+  "cannot": [
+    "resin (SLA) or powder (SLS) printing",
+    "painting or finishing",
+    "multi-colour prints",
+    "parts that need food-safe or medical certification"
+  ],
+  "processes": [
+    {
+      "kind": "fdm",
+      "id": "fdm",
+      "name": "FDM printing",
+      "buildVolumeMm": {
+        "x": 250,
+        "y": 210,
+        "z": 210
+      },
+      "materials": [
+        {
+          "id": "pla",
+          "name": "PLA",
+          "perCm3Cents": 12,
+          "minWallMm": 0.8,
+          "maxServiceTempC": 55
+        },
+        {
+          "id": "petg",
+          "name": "PETG",
+          "perCm3Cents": 15,
+          "minWallMm": 0.8,
+          "maxServiceTempC": 70
+        },
+        {
+          "id": "asa",
+          "name": "ASA (outdoor, UV-stable)",
+          "perCm3Cents": 22,
+          "minWallMm": 1.2,
+          "maxServiceTempC": 90
+        }
+      ],
+      "infillPercents": [
+        15,
+        25,
+        50,
+        100
+      ],
+      "defaultInfillPercent": 25,
+      "layerHeights": [
+        {
+          "mm": 0.12,
+          "timeFactor": 1.4
+        },
+        {
+          "mm": 0.2,
+          "timeFactor": 1.0
+        },
+        {
+          "mm": 0.28,
+          "timeFactor": 0.85
+        }
+      ],
+      "defaultLayerHeightMm": 0.2,
+      "shellShare": 0.35,
+      "setupCents": 500,
+      "perPartHandlingCents": 150,
+      "quantity": {
+        "min": 1,
+        "max": 50
+      },
+      "quantityBreaks": [
+        {
+          "minQuantity": 10,
+          "discountPercent": 10
+        }
+      ],
+      "leadTimeBusinessDays": 3,
+      "tolerances": {
+        "xyMm": 0.15,
+        "zMm": 0.25,
+        "holeUndersizeMm": 0.2
+      }
+    }
+  ],
+  "sampleQueries": [
+    "Which materials do you print in, and which one handles heat best?",
+    "Price 4 enclosures in PETG, 120 x 80 x 40 mm, 95 cm³ each.",
+    "How undersize will a printed 3.2 mm hole come out?",
+    "Will a 260 x 120 x 60 mm part fit your printer?",
+    "Can you print this in resin instead?"
+  ]
+}

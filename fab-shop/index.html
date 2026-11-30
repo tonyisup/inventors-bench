@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}}: {{tagline}}</title>
+  <meta name="description" content="{{tagline}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/shop-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="36" height="36">
+        <span>
+          <span class="brand-name" id="shop-name">{{name}}</span>
+          <span class="brand-sub" id="shop-town"></span>
+        </span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#quote">Quote</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#assistant">Ask us</a>
+      </nav>
+    </div>
+  </header>
+  <p class="demo-banner" id="demo-banner"></p>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="shop-tagline">{{tagline}}</h1>
+      <p id="shop-about"></p>
+    </section>
+
+    <div class="columns">
+      <section id="quote" class="panel" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Instant quote</h2>
+        <p class="lede">Enter your part's numbers. The price comes from our published rates, with our design checks.</p>
+        <form id="quote-form" novalidate></form>
+        <div id="quote-result" aria-live="polite"></div>
+        <form id="job-form" hidden novalidate></form>
+      </section>
+
+      <section id="capabilities" aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading">What we make</h2>
+        <div id="capability-list"></div>
+      </section>
+    </div>
+
+    <section id="jobs" class="panel" aria-labelledby="jobs-heading">
+      <h2 id="jobs-heading" tabindex="-1">Your job requests</h2>
+      <ul id="job-list" class="job-list"></ul>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask {{shortName}}</h2>
+      <p>Ask what we can make, how precise it will be and what it costs. The assistant prices parts with the same quote engine as the form above, and can send a job request for you.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Visit or write</h2>
+        <p id="contact-address"></p>
+        <p id="contact-hours"></p>
+        <p><a id="contact-email" href="#"></a></p>
+      </div>
+      <div>
+        <h2>What we don't do</h2>
+        <ul id="cannot-list"></ul>
+      </div>
+      <div>
+        <h2>For other agents</h2>
+        <p>This is an open agentic website. Other sites' assistants can read our capabilities and get quotes from <a href="agent-manifest.json">agent-manifest.json</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
