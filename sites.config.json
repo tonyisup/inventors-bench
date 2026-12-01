@@ -6,6 +6,12 @@
       "kestrel_board_house": "http://localhost:8081",
       "kestrel_sheetworks": "http://localhost:8082",
       "kestrel_print_loft": "http://[::1]:8083"
+    },
+    "prod": {
+      "bench": "https://inventors-bench.pages.dev",
+      "kestrel_board_house": "https://kestrel-board-house.pages.dev",
+      "kestrel_print_loft": "https://kestrel-print-loft.pages.dev",
+      "kestrel_sheetworks": "https://kestrel-sheetworks.pages.dev"
     }
   },
   "cloudflare": {

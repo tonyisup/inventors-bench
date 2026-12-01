@@ -54,7 +54,9 @@ async function setup() {
   for (const [id, name] of Object.entries(names)) {
     if (!projects.has(name)) {
       console.log(`Creating Pages project ${name} for ${id}…`);
-      wrangler(["pages", "project", "create", name, "--production-branch", "main"]);
+      // --force: a classic Pages project (<name>.pages.dev). Without it, newer wrangler
+      // hands the command to Workers ("Pages, now part of Workers"), which fails here.
+      wrangler(["pages", "project", "create", name, "--production-branch", "main", "--force"]);
     }
   }
   projects = listProjects();
