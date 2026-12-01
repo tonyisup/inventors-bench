@@ -6,6 +6,12 @@
   "scripts": {
     "build": "node scripts/build_all.mjs",
     "serve": "node scripts/serve_local.mjs",
-    "test": "node scripts/build_all.mjs && node --test \"tests/*.test.mjs\""
+    "test": "node scripts/build_all.mjs && node --test \"tests/*.test.mjs\"",
+    "cf:setup": "node scripts/cloudflare.mjs setup",
+    "deploy": "node scripts/cloudflare.mjs deploy",
+    "cf:check": "node scripts/cloudflare.mjs check"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
   }
 }

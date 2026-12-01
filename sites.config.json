@@ -7,5 +7,14 @@
       "kestrel_sheetworks": "http://localhost:8082",
       "kestrel_print_loft": "http://[::1]:8083"
     }
+  },
+  "cloudflare": {
+    "$comment": "One Cloudflare Pages project per site. scripts/cloudflare.mjs setup creates them and writes their real pages.dev origins as the prod environment.",
+    "projects": {
+      "bench": "inventors-bench",
+      "kestrel_board_house": "kestrel-board-house",
+      "kestrel_print_loft": "kestrel-print-loft",
+      "kestrel_sheetworks": "kestrel-sheetworks"
+    }
   }
 }

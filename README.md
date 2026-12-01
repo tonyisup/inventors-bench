@@ -50,6 +50,26 @@ Your messages and the page data the assistant reads go to that provider. Locally
 runtime keeps the key in a cookie other local pages can read, so use a key with a low
 spending limit, then delete the saved setup and close the tab when you are done.
 
+## Put it online (Cloudflare Pages)
+
+Each site is its own Cloudflare Pages project, so each gets its own origin
+(`https://<project>.pages.dev`). The project names are in `sites.config.json` under
+`cloudflare`. The free plan is enough.
+
+```shell
+npm install          # installs wrangler, Cloudflare's CLI
+npx wrangler login   # once: opens the browser to sign in to Cloudflare
+npm run cf:setup     # once: creates the four projects, writes their origins as "prod"
+npm run deploy       # builds dist/prod/ and uploads all four sites, then checks them
+npm run cf:check     # checks the live sites' public files, headers included
+```
+
+The sites name each other by origin (partner URLs, `allowed_peers`, the shop list), so
+`cf:setup` reads each project's real `pages.dev` address, which can differ from its name
+when another account already has that name. Each site's `_headers` file gives the
+manifest and network files `Access-Control-Allow-Origin: *` and the sandbox worker its
+Content-Security-Policy.
+
 ## Layout
 
 | Path | What |
@@ -57,8 +77,8 @@ spending limit, then delete the saved setup and close the tab when you are done.
 | `hub/` | The bench's source: page, fit engine, demo project, actions |
 | `fab-shop/` | The shop template: page, quote engine, actions, bridge |
 | `shops/*.json` | One profile per shop |
-| `sites.config.json` | Each site's origin per environment (`local` now; add `prod` before hosting) |
-| `scripts/` | `build_all.mjs`, `make_shop.mjs`, `make_hub.mjs`, `serve_local.mjs` |
+| `sites.config.json` | Each site's origin per environment (`local`, and `prod` from `cf:setup`), and the Pages project names |
+| `scripts/` | `build_all.mjs`, `make_shop.mjs`, `make_hub.mjs`, `serve_local.mjs`, `cloudflare.mjs` |
 | `tests/` | Quote engine, fit engine, shop sites and hub tests |
 | `vendor/agentify-website/` | Upstream skill: runtime, build and check scripts (Apache 2.0) |
 | `dist/<env>/` | Built sites (not committed); each folder is one static site to host |
